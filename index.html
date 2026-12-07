@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ElectroVia · Talk to Andrés</title>
+<meta name="description" content="ElectroVia order help. Talk to Andrés, our virtual voice assistant, in English or Spanish.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Raleway:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  /* Style inspired by belltech.la: light grey ground, white pill header, Raleway, orange #FF6418 + yellow accents, organic shapes */
+  :root{--orange:#ff6418;--yellow:#ffb400;--ink:#292929;--text:#535353;--bg:#f2f2f2;--card:#ffffff;--line:#e6e6e6}
+  *{box-sizing:border-box;margin:0;min-width:0}
+  html,body{height:100%}
+  body{font:15px/1.5 Calibri,Carlito,"Segoe UI",sans-serif;color:var(--text);background:var(--bg);overflow-x:clip;display:flex;flex-direction:column}
+  h1,h2,h3,.raleway{font-family:Raleway,sans-serif;color:var(--ink)}
+  .hl{color:var(--orange)}
+  @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+  /* Header pill */
+  header{padding:18px max(4vw,16px) 0;position:relative;z-index:5}
+  .pill{max-width:1240px;margin:0 auto;background:#fff;border-radius:999px;box-shadow:0 6px 24px rgba(0,0,0,.08);display:flex;align-items:center;gap:20px;padding:10px 14px 10px 26px}
+  .logo{display:flex;align-items:center;gap:8px;font:800 22px Raleway,sans-serif;color:var(--ink);text-decoration:none}
+  .logo svg{flex:none}
+  .tag{font:600 14px Raleway,sans-serif;color:var(--text);margin-left:auto}
+  .lang{display:inline-flex;background:var(--bg);border-radius:999px;padding:3px;flex:none}
+  .lang button{border:0;background:transparent;color:var(--ink);font:700 13px Raleway,sans-serif;padding:7px 14px;border-radius:999px;cursor:pointer;min-height:34px}
+  .lang button[aria-pressed="true"]{background:var(--orange);color:#fff}
+  .lang button:focus-visible{outline:3px solid var(--yellow)}
+  @media(max-width:640px){.tag{display:none}.lang{margin-left:auto}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="pill">
+    <a class="logo" href="#" aria-label="ElectroVia">
+      <svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffb400"/><stop offset="1" stop-color="#ff6418"/></linearGradient></defs><rect width="32" height="32" rx="9" fill="url(#lg)"/><path d="M18 4 8 18h7l-2 10 11-15h-7l1-9z" fill="#fff"/></svg>
+      ElectroVia
+    </a>
+    <span class="tag" data-i18n="tag">Order help center</span>
+    <div class="lang" role="group" aria-label="Language / Idioma">
+      <button type="button" id="btnEn" aria-pressed="true">EN</button>
+      <button type="button" id="btnEs" aria-pressed="false">ES</button>
+    </div>
+  </div>
+</header>
+
+<style>
+  main{flex:1;display:flex;align-items:center;padding:clamp(12px,2vh,28px) max(4vw,16px) 130px;position:relative;overflow-x:clip}
+  .grid{max-width:1240px;margin:0 auto;width:100%;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,4vw,56px);align-items:center;position:relative}
+  h1{font-size:clamp(28px,3.8vw,42px);line-height:1.12;font-weight:700;text-wrap:balance}
+  .sub{font-size:16px;margin:12px 0 16px;max-width:520px}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px;list-style:none;padding:0}
+  .chips li{background:#fff;border-radius:999px;padding:7px 14px;font:600 13px Raleway,sans-serif;color:var(--ink);box-shadow:0 2px 8px rgba(0,0,0,.05)}
+  .cta{display:inline-flex;align-items:center;gap:14px;background:#fff;border-radius:999px;padding:8px 8px 8px 22px;font:600 16px Raleway,sans-serif;color:var(--ink);box-shadow:0 6px 20px rgba(0,0,0,.08)}
+  .cta i{width:36px;height:36px;border-radius:50%;background:var(--orange);display:grid;place-items:center;color:#fff;font-style:normal;font-size:18px}
+  .how{margin-top:16px;font-size:14px}
+  .blob{position:absolute;z-index:0;pointer-events:none;border-radius:58% 42% 55% 45%/48% 60% 40% 52%;filter:blur(.2px)}
+  .b1{width:380px;height:380px;right:-90px;top:-60px;background:radial-gradient(circle at 30% 30%,#ffd166,var(--yellow));opacity:.35}
+  .b2{width:300px;height:300px;right:30%;bottom:-140px;background:radial-gradient(circle at 40% 40%,#ff8a4c,var(--orange));opacity:.18}
+  @media(min-width:901px){main{overflow:hidden}}
+  @media(max-width:900px){.grid{grid-template-columns:1fr}main{align-items:flex-start;padding-bottom:24px}.b1{width:240px;height:240px;right:-120px;top:-40px}.b2{display:none}}
+</style>
+<main>
+  <div class="blob b1" aria-hidden="true"></div>
+  <div class="blob b2" aria-hidden="true"></div>
+  <div class="grid">
+    <section>
+      <h1><span class="hl" data-i18n="h1a">Talk to Andrés,</span> <span data-i18n="h1b">your order assistant, in English or Spanish</span></h1>
+      <p class="sub" data-i18n="sub">Andrés is ElectroVia's virtual voice assistant. Call him from this page or open the chat.</p>
+      <ul class="chips">
+        <li data-i18n="c1">Order status</li><li data-i18n="c2">Change an order</li><li data-i18n="c3">Cancel</li>
+        <li data-i18n="c4">Returns</li><li data-i18n="c5">Damaged or missing items</li><li data-i18n="c6">Visual summary (xApp)</li><li data-i18n="c7">FAQ</li>
+      </ul>
+      <span class="cta"><span data-i18n="cta">Press the green call button</span><i aria-hidden="true">&rarr;</i></span>
+      <p class="how" data-i18n="how">Allow the microphone, then say "English" or "Español". Prefer typing? Use the chat at the bottom left.</p>
+    </section>
+
+    <style>
+      .card{background:var(--card);border-radius:24px;padding:clamp(18px,2.4vw,28px);box-shadow:0 10px 40px rgba(0,0,0,.08)}
+      .card h2{font-size:22px;display:flex;align-items:center;gap:10px}
+      .badge{font:700 11px Raleway,sans-serif;background:#fff1e8;color:#c2410c;border-radius:999px;padding:4px 10px}
+      .card .lead{font-size:14px;margin:6px 0 12px}
+      table{width:100%;border-collapse:collapse;font-size:14px}
+      th,td{padding:6px 6px;text-align:left;border-bottom:1px solid var(--line);white-space:nowrap}
+      th{font:700 12px Raleway,sans-serif;color:var(--orange);text-transform:none}
+      td code{font:14px ui-monospace,Menlo,Consolas,monospace;color:var(--ink)}
+      .scroll{overflow-x:auto}
+      .tips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px}
+      .tip{background:var(--bg);border-radius:14px;padding:8px 12px;font-size:13px;line-height:1.4}
+      .tip b{display:block;font:700 13px Raleway,sans-serif;color:var(--ink);margin-bottom:2px}
+      .tip a{color:var(--orange);font-weight:700}
+      @media(max-width:520px){.tips{grid-template-columns:1fr}}
+    </style>
+    <section class="card" aria-labelledby="tdTitle">
+      <h2 id="tdTitle"><span data-i18n="tdTitle">Test data</span> <span class="badge" data-i18n="badge">For evaluators</span></h2>
+      <p class="lead" data-i18n="tdLead">Use one row: the three values must belong to the same customer.</p>
+      <div class="scroll">
+        <table>
+          <thead><tr><th data-i18n="thOrder">Order number</th><th data-i18n="thPostal">Postal code</th><th data-i18n="thPhone">Phone number</th></tr></thead>
+          <tbody>
+            <tr><td><code>ORD-100001</code></td><td><code>94105</code></td><td><code>+49301234567</code></td></tr>
+            <tr><td><code>ORD-100002</code></td><td><code>10001</code></td><td><code>+14155550102</code></td></tr>
+            <tr><td><code>ORD-100003</code></td><td><code>60601</code></td><td><code>+61412345678</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="tips">
+        <div class="tip"><b data-i18n="t1t">Phone number</b><span data-i18n="t1d">Browser calls have no caller ID: Andrés asks for it after the order number and postal code.</span></div>
+        <div class="tip"><b data-i18n="t2t">Visual summary</b><span data-i18n="t2d">Accept it after the status. In a call, enter the PIN at</span> <a href="https://static-trial.cognigy.ai" rel="noopener">static-trial.cognigy.ai</a></div>
+        <div class="tip"><b data-i18n="t3t">Languages</b><span data-i18n="t3d">Say "Español" or "English" anytime; voice and language switch together.</span></div>
+        <div class="tip"><b data-i18n="t4t">Human agent</b><span data-i18n="t4d">Say "I want to talk to a person". The transfer is simulated in this demo.</span></div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<style>
+  footer{position:fixed;left:0;right:0;bottom:0;text-align:center;font-size:12px;color:#8a8a8a;padding:8px 120px;pointer-events:none}
+  footer a{color:var(--orange);font-weight:700;pointer-events:auto}
+  @media(max-width:900px){footer{position:static;padding:8px 16px 90px}}
+</style>
+<footer>
+  <span data-i18n="foot1">ElectroVia is a fictional store for a Cognigy Capstone demo.</span>
+  <span data-i18n="foot2">Built with Cognigy.AI by</span> <b>Andrés Camilo Prieto Ruiz</b> · <a href="https://belltech.la" rel="noopener">Belltech</a>
+</footer>
+
+<script>
+{
+  const ES = {
+    tag: "Centro de ayuda de pedidos",
+    h1a: "Habla con Andrés,", h1b: "tu asistente de pedidos, en inglés o español",
+    sub: "Andrés es el asistente virtual de voz de ElectroVia. Llámalo desde esta página o abre el chat.",
+    c1: "Estado del pedido", c2: "Modificar pedido", c3: "Cancelar", c4: "Devoluciones", c5: "Productos dañados o faltantes", c6: "Resumen visual (xApp)", c7: "Preguntas frecuentes",
+    cta: "Presiona el botón verde de llamada",
+    how: "Permite el micrófono y di \"English\" o \"Español\". ¿Prefieres escribir? Usa el chat abajo a la izquierda.",
+    tdTitle: "Datos de prueba", badge: "Para evaluadores",
+    tdLead: "Usa una fila: los tres datos deben ser del mismo cliente.",
+    thOrder: "Número de pedido", thPostal: "Código postal", thPhone: "Teléfono",
+    t1t: "Teléfono", t1d: "Las llamadas desde el navegador no envían el número: Andrés lo pide después del pedido y el código postal.",
+    t2t: "Resumen visual", t2d: "Acéptalo después del estado. En la llamada, escribe el PIN en",
+    t3t: "Idiomas", t3d: "Di \"Español\" o \"English\" cuando quieras; la voz y el idioma cambian juntos.",
+    t4t: "Asesor humano", t4d: "Di \"Quiero hablar con una persona\". En esta demo la transferencia es simulada.",
+    foot1: "ElectroVia es una tienda ficticia para una demo del Capstone de Cognigy.",
+    foot2: "Construido con Cognigy.AI por"
+  };
+  const nodes = document.querySelectorAll("[data-i18n]");
+  const EN = {}; nodes.forEach(n => { EN[n.dataset.i18n] = n.textContent; });
+  const bEn = document.getElementById("btnEn"), bEs = document.getElementById("btnEs");
+  function setLang(l) {
+    const d = l === "es" ? ES : EN;
+    nodes.forEach(n => { const v = d[n.dataset.i18n]; if (v) n.textContent = v; });
+    document.documentElement.lang = l;
+    document.title = l === "es" ? "ElectroVia · Habla con Andrés" : "ElectroVia · Talk to Andrés";
+    bEn.setAttribute("aria-pressed", l === "en"); bEs.setAttribute("aria-pressed", l === "es");
+    try { localStorage.setItem("ev-lang", l); } catch (e) {}
+  }
+  bEn.addEventListener("click", () => setLang("en"));
+  bEs.addEventListener("click", () => setLang("es"));
+  let start = "en";
+  try { start = localStorage.getItem("ev-lang") || ((navigator.language || "").toLowerCase().startsWith("es") ? "es" : "en"); } catch (e) {}
+  setLang(start);
+}
+</script>
+
+<!-- ===================== COGNIGY WIDGETS ===================== -->
+<!-- Click To Call (voice) - Cognigy Voice endpoint QF-EP-Voz -->
+<script src="https://github.com/Cognigy/click-to-call-widget/releases/latest/download/webRTCWidget.js"></script>
+<script>
+  addEventListener("load", function () {
+    if (window.initWebRTCWidget) {
+      window.initWebRTCWidget("https://endpoint-trial.cognigy.ai/7604e6e43d03f665d39d7671abf1a283d75d03dd02ba3ecdfc28996613f24043");
+    }
+  });
+</script>
+
+<!-- Webchat v3 (text) - Cognigy Webchat endpoint QF-EP-Chat -->
+<script src="https://github.com/Cognigy/Webchat/releases/latest/download/webchat.js"></script>
+<script>
+  addEventListener("load", function () {
+    if (window.initWebchat) {
+      window.initWebchat("https://endpoint-trial.cognigy.ai/2aefcb51bb3d077fa7412093f51caebf344f2a0376fc54d40dbf1ce450153c5f", {
+        settings: {
+          layout: { title: "Andrés · ElectroVia", botAvatarName: "Andrés" },
+          colors: { primaryColor: "#ff6418" }
+        }
+      });
+    }
+  });
+</script>
+<style>
+  /* Chat on the left so it does not cover the call button on the right */
+  .webchat-toggle-button, [data-cognigy-webchat-toggle] { left: 20px !important; right: auto !important; }
+  .webchat, [data-cognigy-webchat] { left: 20px !important; right: auto !important; }
+</style>
+</body>
+</html>
